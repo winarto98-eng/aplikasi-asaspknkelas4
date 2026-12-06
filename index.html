@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Latihan Soal ASAS 1 - PPKn Kelas IV</title>
+<style>
+  :root {
+    --primary: #EF4444;
+    --primary-dark: #DC2626;
+    --secondary: #10B981;
+    --secondary-dark: #059669;
+    --accent: #F59E0B;
+    --accent-dark: #D97706;
+    --purple: #7C3AED;
+    --blue: #2563EB;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --success: #059669;
+    --success-bg: #ECFDF5;
+    --danger: #DC2626;
+    --danger-bg: #FEF2F2;
+    --border: #E2E8F0;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #DBEAFE 0%, #FEF3C7 50%, #DCFCE7 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* START SCREEN */
+  .start-card {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 28px 22px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    text-align: center;
+    border: 4px solid var(--blue);
+    margin: auto 0;
+    animation: popIn 0.4s ease-out;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.95); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .badge-top {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .headline-main {
+    margin: 0;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .headline-main .line1 {
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--purple);
+    letter-spacing: 1.5px;
+  }
+
+  .headline-main .line2 {
+    display: block;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--primary);
+    margin: 4px 0;
+  }
+
+  .headline-main .line3 {
+    display: block;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--blue);
+  }
+
+  .headline-sub {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #EFF6FF;
+    border-radius: 14px;
+    border: 2px dashed var(--blue);
+    font-weight: 700;
+    font-size: 14px;
+    color: #1E3A8A;
+  }
+
+  .headline-year {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .info-pills {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+
+  .pill {
+    background: #F1F5F9;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+  }
+
+  .form-group {
+    text-align: left;
+    margin-bottom: 14px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    font-size: 16px;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus {
+    border-color: var(--blue);
+  }
+
+  .btn-start {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #1E40AF;
+    transition: transform 0.1s;
+    margin-top: 8px;
+  }
+
+  .btn-start:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #1E40AF;
+  }
+
+  /* QUIZ HEADER */
+  .quiz-header {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 12px 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    position: sticky;
+    top: 8px;
+    z-index: 50;
+    border: 2px solid #E2E8F0;
+  }
+
+  .student-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    max-width: 45%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .student-badge span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .timer-box {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 2px solid #FDE68A;
+    padding: 6px 10px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timer-box.warning {
+    background: #FEF2F2;
+    color: #DC2626;
+    border-color: #FCA5A5;
+    animation: pulse 1s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  .btn-map {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* QUESTION CARD */
+  .question-card {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 20px 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    margin-bottom: 84px;
+    border-top: 6px solid var(--blue);
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .q-num-badge {
+    background: var(--primary);
+    color: white;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 5px 12px;
+    border-radius: 12px;
+  }
+
+  .q-type-badge {
+    background: #DBEAFE;
+    color: #1E40AF;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 10px;
+  }
+
+  .q-topic-tag {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+    background: #F8FAFC;
+    padding: 4px 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+
+  .stimulus-box {
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .stim-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 13.5px;
+    background: white;
+  }
+  .stim-table th, .stim-table td {
+    border: 1.5px solid #CBD5E1;
+    padding: 8px;
+    text-align: left;
+  }
+  .stim-table th {
+    background: #EFF6FF;
+    color: #1E3A8A;
+  }
+
+  .q-text {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    color: #1E293B;
+  }
+
+  /* OPTIONS PG */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--blue);
+    background: #EFF6FF;
+  }
+
+  .opt-letter {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 10px;
+    background: white;
+    border: 2px solid #CBD5E1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--blue);
+  }
+
+  .option-btn.correct {
+    border-color: var(--success) !important;
+    background: var(--success-bg) !important;
+    color: #065F46 !important;
+  }
+
+  .option-btn.correct .opt-letter {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--danger) !important;
+    background: var(--danger-bg) !important;
+    color: #991B1B !important;
+  }
+
+  .option-btn.wrong .opt-letter {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: white;
+  }
+
+  /* TEXT INPUTS (ISIAN & URAIAN) */
+  .text-inputs-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .input-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .input-row label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  .answer-input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid #CBD5E1;
+    border-radius: 14px;
+    font-size: 15.5px;
+    font-weight: 600;
+    outline: none;
+    background: #F8FAFC;
+  }
+
+  .answer-input:focus {
+    border-color: var(--blue);
+    background: white;
+  }
+
+  .answer-input:disabled {
+    background: #F1F5F9;
+    color: #334155;
+  }
+
+  .btn-check {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: var(--secondary-dark);
+    color: white;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #047857;
+    margin-top: 6px;
+  }
+
+  /* FEEDBACK BOX */
+  .feedback-box {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 16px;
+    animation: popIn 0.25s ease-out;
+  }
+
+  .feedback-box.correct {
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+  }
+
+  .feedback-box.wrong {
+    background: var(--danger-bg);
+    border: 2px solid var(--danger);
+  }
+
+  .fb-title {
+    font-size: 17px;
+    font-weight: 900;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feedback-box.correct .fb-title { color: #065F46; }
+  .feedback-box.wrong .fb-title { color: #991B1B; }
+
+  .fb-exp {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #1E293B;
+  }
+
+  /* BOTTOM NAVIGATION */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 10px 14px;
+    box-shadow: 0 -4px 18px rgba(0,0,0,0.08);
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    z-index: 60;
+    border-top: 2px solid #E2E8F0;
+  }
+
+  .nav-inner {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    gap: 8px;
+  }
+
+  .nav-btn {
+    flex: 1;
+    padding: 13px 10px;
+    border: none;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .btn-prev {
+    background: #F1F5F9;
+    color: #334155;
+  }
+
+  .btn-prev:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-finish {
+    background: var(--accent);
+    color: #78350F;
+  }
+
+  .btn-next {
+    background: var(--blue);
+    color: white;
+  }
+
+  /* MODAL OVERLAY */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+    backdrop-filter: blur(3px);
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: white;
+    border-radius: 24px;
+    padding: 22px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: popIn 0.25s ease-out;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .btn-close {
+    background: #F1F5F9;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .map-item {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 2px solid #E2E8F0;
+    background: #F8FAFC;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .map-item.current {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px #93C5FD;
+  }
+
+  .map-item.answered-correct {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+  }
+
+  .map-item.answered-wrong {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: white;
+  }
+
+  .map-legend {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 4px;
+  }
+
+  .confirm-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .btn-review {
+    flex: 1;
+    padding: 13px;
+    border-radius: 14px;
+    border: 2px solid #CBD5E1;
+    background: white;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text);
+  }
+
+  .btn-confirm-yes {
+    flex: 1;
+    padding: 13px;
+    border-radius: 14px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  /* RESULT SCREEN */
+  .result-card {
+    background: white;
+    border-radius: 24px;
+    padding: 26px 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    text-align: center;
+    border: 4px solid var(--blue);
+    margin-bottom: 20px;
+  }
+
+  .score-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 100%);
+    margin: 14px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+    border: 5px solid white;
+  }
+
+  .score-val {
+    font-size: 40px;
+    font-weight: 900;
+    color: #451A03;
+    line-height: 1;
+  }
+
+  .score-lbl {
+    font-size: 12px;
+    font-weight: 800;
+    color: #78350F;
+    margin-top: 4px;
+  }
+
+  .result-info {
+    background: #F8FAFC;
+    border-radius: 16px;
+    padding: 14px;
+    margin: 14px 0;
+    text-align: left;
+    font-size: 14.5px;
+  }
+
+  .result-info div {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed #E2E8F0;
+  }
+
+  .result-info div:last-child {
+    border-bottom: none;
+  }
+
+  .stat-boxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .stat-box {
+    padding: 14px;
+    border-radius: 16px;
+    font-weight: 800;
+  }
+
+  .stat-box.benar {
+    background: var(--success-bg);
+    color: #065F46;
+    border: 2px solid var(--success);
+  }
+
+  .stat-box.salah {
+    background: var(--danger-bg);
+    color: #991B1B;
+    border: 2px solid var(--danger);
+  }
+
+  .stat-num {
+    font-size: 26px;
+    display: block;
+  }
+
+  .btn-toggle-review {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 16px;
+    background: var(--purple);
+    color: white;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+    text-align: left;
+  }
+
+  .review-item {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    border-left: 6px solid #CBD5E1;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  .review-item.ok { border-left-color: var(--success); }
+  .review-item.no { border-left-color: var(--danger); }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HALAMAN AWAL -->
+  <div id="start-screen" class="start-card">
+    <div class="badge-top">ASESMEN AKHIR SEMESTER I • KURIKULUM MERDEKA</div>
+    <h1 class="headline-main">
+      <span class="line1">APLIKASI SEDERHANA</span>
+      <span class="line2">LATIHAN SOAL ASAS 1</span>
+      <span class="line3">SEKOLAH DASAR</span>
+    </h1>
+    <div class="headline-sub">
+      Kelas : IV (Empat) • PPKn (Pendidikan Pancasila dan Kewarganegaraan)
+    </div>
+    <div class="headline-year">
+      Tahun Ajaran 2026/2027
+    </div>
+
+    <div class="info-pills">
+      <span class="pill">🇮🇩 40 Soal Lengkap</span>
+      <span class="pill">⏱️ 120 Menit</span>
+      <span class="pill">🔊 Umpan Balik Otomatis</span>
+    </div>
+
+    <div class="form-group">
+      <label for="input-nama">Nama Lengkap :</label>
+      <input type="text" id="input-nama" placeholder="Masukkan nama lengkapmu..." autocomplete="off">
+    </div>
+
+    <div class="form-group">
+      <label for="input-kelas">Kelas :</label>
+      <input type="text" id="input-kelas" value="IV" placeholder="Contoh: IV A / IV B" autocomplete="off">
+    </div>
+
+    <button class="btn-start" onclick="startQuiz()">🚀 MULAI MENGERJAKAN</button>
+  </div>
+
+  <!-- HALAMAN KUIS -->
+  <div id="quiz-screen" class="hidden">
+    <div class="quiz-header">
+      <div class="student-badge">
+        <span id="disp-nama">Siswa</span>
+        <span id="disp-kelas">Kelas IV</span>
+      </div>
+      <div class="header-controls">
+        <div id="timer-display" class="timer-box">02:00:00</div>
+        <button class="btn-map" onclick="openMap()">🗺️ Peta (<span id="answered-count">0</span>/40)</button>
+      </div>
+    </div>
+
+    <div id="question-container" class="question-card">
+      <!-- Konten soal dirender oleh JavaScript -->
+    </div>
+
+    <div class="bottom-nav">
+      <div class="nav-inner">
+        <button id="btn-prev" class="nav-btn btn-prev" onclick="prevQuestion()">⬅️ Sebelumnya</button>
+        <button class="nav-btn btn-finish" onclick="openConfirm()">🏁 Selesai</button>
+        <button id="btn-next" class="nav-btn btn-next" onclick="nextQuestion()">Berikutnya ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN HASIL -->
+  <div id="result-screen" class="hidden">
+    <div class="result-card">
+      <div class="badge-top" style="background: var(--success);">HASIL LATIHAN ASAS 1</div>
+      <h2 style="margin: 6px 0; font-size: 22px;">Hebat! Latihan Selesai</h2>
+
+      <div class="score-circle">
+        <span id="final-score" class="score-val">0</span>
+        <span class="score-lbl">NILAI AKHIR</span>
+      </div>
+
+      <div class="result-info">
+        <div><strong>Nama Lengkap</strong> <span id="res-nama">-</span></div>
+        <div><strong>Kelas</strong> <span id="res-kelas">-</span></div>
+        <div><strong>Mata Pelajaran</strong> <span>PPKn</span></div>
+      </div>
+
+      <div class="stat-boxes">
+        <div class="stat-box benar">
+          <span id="res-benar" class="stat-num">0</span>
+          Jawaban Benar
+        </div>
+        <div class="stat-box salah">
+          <span id="res-salah" class="stat-num">0</span>
+          Jawaban Salah
+        </div>
+      </div>
+
+      <button class="btn-toggle-review" onclick="toggleReview()">📖 Lihat Pembahasan Lengkap Seluruh Soal</button>
+    </div>
+
+    <div id="full-review-container" class="review-list hidden"></div>
+  </div>
+
+</div>
+
+<!-- MODAL PETA NOMOR SOAL -->
+<div id="map-modal" class="modal-overlay" onclick="if(event.target===this) closeMap()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>🗺️ Peta Nomor Soal (1 - 40)</h3>
+      <button class="btn-close" onclick="closeMap()">✕</button>
+    </div>
+    <div id="map-grid" class="map-grid"></div>
+    <div class="map-legend">
+      <span><i class="legend-dot" style="background:var(--success)"></i>Benar</span>
+      <span><i class="legend-dot" style="background:var(--danger)"></i>Salah</span>
+      <span><i class="legend-dot" style="background:#CBD5E1"></i>Belum</span>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL KONFIRMASI SELESAI -->
+<div id="confirm-modal" class="modal-overlay">
+  <div class="modal-box" style="text-align:center;">
+    <div style="font-size:46px; margin-bottom:8px;">🤔</div>
+    <h3 style="margin:0 0 8px; font-size:19px;">Konfirmasi Pengumpulan</h3>
+    <p style="margin:0; font-size:15.5px; color:#334155; font-weight:600;">
+      Apakah anda yakin akan mengumpulkan jawaban?
+    </p>
+    <p id="unanswered-note" style="font-size:13px; color:var(--danger); font-weight:700; margin-top:8px;"></p>
+    <div class="confirm-actions">
+      <button class="btn-review" onclick="closeConfirm()">Teliti Jawaban Lagi</button>
+      <button class="btn-confirm-yes" onclick="finishQuiz()">Yakin</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ================= WEB AUDIO API SOUND EFFECTS =================
+let audioCtx = null;
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+function playSound(isCorrect) {
+  try {
+    initAudio();
+    const now = audioCtx.currentTime;
+    if (isCorrect) {
+      const freqs = [523.25, 659.25, 783.99];
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, now + idx * 0.1);
+        gain.gain.setValueAtTime(0.22, now + idx * 0.1);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.1);
+        osc.stop(now + idx * 0.1 + 0.26);
+      });
+    } else {
+      const freqs = [329.63, 261.63];
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(f, now + idx * 0.15);
+        gain.gain.setValueAtTime(0.15, now + idx * 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.15 + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.15);
+        osc.stop(now + idx * 0.15 + 0.26);
+      });
+    }
+  } catch (e) {}
+}
+
+// ================= DATA 40 SOAL SESUAI KISI-KISI PPKN KELAS IV =================
+const questions = [
+  // --- PILIHAN GANDA (1 - 20) ---
+  {
+    no: 1,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Mengenal Lingkungan • Keberagaman Identitas • L1',
+    stimulus: `<div class="stimulus-box">
+      Setiap warga negara memiliki identitas diri yang melekat sejak lahir maupun tercatat secara resmi, seperti nama lengkap, tanggal lahir, asal daerah, dan agama.
+    </div>`,
+    question: 'Manfaat utama memiliki identitas diri yang jelas bagi setiap individu dalam kehidupan sehari-hari adalah ....',
+    options: [
+      'memudahkan orang lain mengenali jati diri, asal-usul, dan membedakan satu individu dengan individu lainnya',
+      'membuat seseorang merasa lebih tinggi derajatnya daripada orang lain',
+      'membatasi pertemanan hanya dengan orang yang memiliki identitas sama',
+      'menghapuskan keberagaman budaya di lingkungan sekitar'
+    ],
+    answer: 0,
+    explanation: 'Identitas diri bermanfaat untuk memudahkan pengenalan jati diri, memperjelas status dan asal-usul seseorang, serta menjadi ciri pembeda yang saling melengkapi dalam pergaulan.'
+  },
+  {
+    no: 2,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Mengenal Lingkungan • Keberagaman Identitas • L2',
+    stimulus: `<div class="stimulus-box">
+      <strong>Perhatikan contoh data berikut:</strong><br>
+      (1) Nama lengkap, tempat tanggal lahir, dan alamat rumah<br>
+      (2) Nomor punggung pemain sepak bola kesayangan<br>
+      (3) Suku bangsa, bahasa daerah, dan agama yang dianut<br>
+      (4) Judul film kartun favorit saat liburan
+    </div>`,
+    question: 'Contoh identitas diri dan identitas sosial yang tepat dalam kehidupan sehari-hari ditunjukkan oleh nomor ....',
+    options: ['(1) dan (2)', '(1) dan (3)', '(2) dan (4)', '(3) dan (4)'],
+    answer: 1,
+    explanation: 'Nomor (1) merupakan identitas diri/pribadi dan nomor (3) merupakan identitas budaya/sosial/agama yang melekat pada diri seseorang dalam kehidupan sehari-hari.'
+  },
+  {
+    no: 3,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Mengenal Lingkungan • Keberagaman Identitas Masyarakat (Sosial) • L3',
+    stimulus: `<div class="stimulus-box">
+      <strong>Ilustrasi:</strong><br>
+      Di kelas IV, Bima menyontek pekerjaan temannya saat tugas kelompok, lalu menyembunyikan buku catatan agar tidak ketahuan guru. Dalam budaya masyarakat Bugis dikenal nilai <strong>Siri’</strong> yang menjunjung tinggi harga diri, kehormatan, dan tanggung jawab.
+    </div>`,
+    question: 'Tindakan yang paling tepat dan sesuai dengan nilai budaya <em>Siri’</em> untuk mengatasi perilaku tidak jujur tersebut adalah ....',
+    options: [
+      'menutupi kesalahan agar nama baik tetap terlihat aman di depan teman',
+      'mengakui kesalahan dengan jujur, meminta maaf, memperbaiki hasil kerja sendiri, dan bertanggung jawab menjaga kehormatan diri',
+      'menyalahkan teman kelompok karena kurang membantu',
+      'marah kepada siapa pun yang menegur perbuatan tidak jujur tersebut'
+    ],
+    answer: 1,
+    explanation: 'Nilai Siri’ dalam masyarakat Bugis menekankan harga diri, rasa malu berbuat tercela, serta tanggung jawab. Menjaga kehormatan sejati dilakukan dengan kejujuran dan berani bertanggung jawab.'
+  },
+  {
+    no: 4,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Mengenal Lingkungan • Keberagaman Agama dan Kepercayaan • L3',
+    stimulus: `<div class="stimulus-box">
+      <strong>Pasal 29 ayat (2) UUD NRI Tahun 1945</strong> menyatakan: <em>"Negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing dan untuk beribadat menurut agamanya dan kepercayaannya itu."</em>
+    </div>`,
+    question: 'Di lingkungan sekolah terdapat teman yang beragama berbeda. Analisis tindakan yang tepat untuk menghormati kebebasan beribadah sesuai Pasal 29 ayat (2) UUD NRI Tahun 1945 adalah ....',
+    options: [
+      'menjaga ketenangan saat teman berdoa atau beribadah sesuai keyakinannya dan tidak memaksakan agama tertentu',
+      'melarang teman merayakan hari besar keagamaannya di luar jam pelajaran',
+      'memaksa teman ikut berdoa dengan tata cara agama kita',
+      'menganggap agama lain tidak berhak dihormati di sekolah'
+    ],
+    answer: 0,
+    explanation: 'Sesuai Pasal 29 ayat (2) UUD NRI Tahun 1945, setiap warga negara bebas memeluk agama dan beribadah menurut keyakinannya, sehingga sikap yang tepat adalah menghormati dan menjaga ketenangannya.'
+  },
+  {
+    no: 5,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Mengenal Lingkungan • Menghargai Perbedaan Identitas Masyarakat • L2',
+    stimulus: `<div class="stimulus-box">
+      Saat diskusi menentukan tema pentas seni kelas, Rani mengusulkan tarian daerah asal Jawa, sedangkan Edo mengusulkan lagu daerah asal Papua. Keduanya memiliki alasan yang baik.
+    </div>`,
+    question: 'Sikap lapang dada yang tepat dalam menghadapi perbedaan pendapat antarteman tersebut adalah ....',
+    options: [
+      'memaksakan pendapat sendiri agar diterima semua anggota kelas',
+      'mendengarkan pendapat teman dengan saksama, menerima keputusan musyawarah dengan ikhlas, dan tetap rukun',
+      'menghentikan diskusi dan memilih pergi meninggalkan kelas',
+      'mengejek usulan teman karena berbeda dengan daerah sendiri'
+    ],
+    answer: 1,
+    explanation: 'Bersikap lapang dada berarti mau menerima perbedaan pendapat dengan tenang, tidak mudah marah, serta menghargai hasil kesepakatan bersama.'
+  },
+  {
+    no: 6,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Mengenal Lingkungan • Perangkat Kecamatan, Desa, dan Kecamatan • L1',
+    stimulus: '',
+    question: 'Dalam struktur pemerintahan di Indonesia, status seorang <strong>Camat</strong> adalah ....',
+    options: [
+      'kepala daerah tingkat provinsi yang dipilih langsung oleh rakyat',
+      'pemimpin wilayah kecamatan yang berada di bawah dan bertanggung jawab kepada bupati atau wali kota',
+      'perangkat desa yang bertugas mengurus kebersihan lingkungan RT',
+      'ketua lembaga legislatif di tingkat kabupaten'
+    ],
+    answer: 1,
+    explanation: 'Camat adalah pemimpin kecamatan sebagai perangkat daerah kabupaten/kota yang melaksanakan tugas pemerintahan umum dan pembinaan wilayah di bawah bupati atau wali kota.'
+  },
+  {
+    no: 7,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Mengenal Lingkungan • Mengenal Lingkungan Desa dan Kelurahan • L2',
+    stimulus: `<div class="stimulus-box">
+      Di kantor desa terdapat beberapa seksi pelayanan yang membantu warga mengurus keperluan administrasi dan kesejahteraan masyarakat setempat.
+    </div>`,
+    question: 'Tugas utama <strong>Kepala Seksi (Kasi) Pelayanan</strong> dalam pemerintahan desa adalah ....',
+    options: [
+      'melaksanakan penyuluhan dan pelayanan administrasi yang berkaitan dengan kepentingan masyarakat di bidang pelayanan sosial dan kependudukan tingkat desa',
+      'memimpin rapat anggaran pendapatan dan belanja negara di pusat',
+      'mengatur jadwal patroli keamanan di seluruh provinsi',
+      'menetapkan undang-undang dasar negara'
+    ],
+    answer: 0,
+    explanation: 'Kasi Pelayanan di pemerintahan desa bertugas membantu kepala desa dalam melaksanakan pelayanan kemasyarakatan, administrasi, dan kegiatan sosial warga desa.'
+  },
+  {
+    no: 8,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Aku Anak Disiplin • Aturan di Lingkungan Sekitar • L3',
+    stimulus: `<div class="stimulus-box">
+      <strong>Ilustrasi:</strong><br>
+      Di rumah, setiap pukul 19.30 WIB berlaku aturan waktu belajar dan mematikan gawai agar tugas sekolah selesai tepat waktu dan tidur tidak larut malam. Suatu malam, Dika asyik bermain gawai hingga lupa belajar sehingga besok pagi terburu-buru dan PR-nya belum selesai.
+    </div>`,
+    question: 'Analisis akibat pelanggaran aturan rumah tersebut dan tindakan disiplin yang tepat dilakukan Dika selanjutnya adalah ....',
+    options: [
+      'PR tidak selesai dan bangun kesiangan; tindakan yang tepat adalah meminta maaf kepada orang tua, merapikan jadwal belajar, serta mematuhi jam belajar malam',
+      'tetap bermain gawai setiap malam karena tidak ada sanksi tertulis dari sekolah',
+      'menyembunyikan buku PR agar guru mengira buku tertinggal di rumah',
+      'menyalahkan gawai karena berbunyi terus-menerus'
+    ],
+    answer: 0,
+    explanation: 'Melanggar aturan belajar di rumah menyebabkan tugas tertunda dan waktu terbuang. Sikap disiplin ditunjukkan dengan mengakui kelalaian, memperbaiki kebiasaan, dan menaati jadwal yang telah disepakati.'
+  },
+  {
+    no: 9,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Aku Anak Disiplin • Aturan di Lingkungan Sekitar • L1',
+    stimulus: '',
+    question: 'Pengertian <strong>aturan tertulis</strong> yang paling tepat adalah ....',
+    options: [
+      'aturan yang dibuat dan dicantumkan secara resmi dalam bentuk tulisan sehingga mudah dibaca dan dipedomani bersama',
+      'kebiasaan keluarga yang hanya diwariskan dari mulut ke mulut tanpa catatan',
+      'keinginan sesaat seseorang ketika sedang bermain',
+      'aturan yang hanya berlaku bagi anak-anak di bawah umur saja'
+    ],
+    answer: 0,
+    explanation: 'Aturan tertulis adalah aturan yang dituangkan dalam bentuk tulisan (seperti tata tertib sekolah, peraturan desa, atau undang-undang) agar jelas dan mengikat.'
+  },
+  {
+    no: 10,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Aku Anak Disiplin • Aturan di Lingkungan Sekitar • L3',
+    stimulus: `<div class="stimulus-box">
+      <strong>Ilustrasi:</strong><br>
+      Tata tertib tertulis di sekolah mewajibkan seluruh siswa memakai seragam lengkap dan hadir sebelum bel masuk pukul 07.00 WIB. Tono datang terlambat pukul 07.20 WIB karena bangun kesiangan.
+    </div>`,
+    question: 'Akibat pelanggaran aturan tertulis di sekolah tersebut dan tindakan yang tepat dilakukan Tono adalah ....',
+    options: [
+      'ketinggalan pelajaran awal; tindakan yang tepat adalah melapor kepada guru piket dengan sopan, menerima konsekuensi sesuai tata tertib, dan memasang alarm agar tidak terlambat lagi',
+      'memanjat pagar sekolah agar tidak terlihat petugas piket',
+      'pulang kembali ke rumah karena merasa malu',
+      'mengajak teman lain ikut datang terlambat agar tidak sendirian'
+    ],
+    answer: 0,
+    explanation: 'Datang terlambat melanggar tata tertib sekolah dan merugikan diri sendiri karena tertinggal pelajaran. Sikap yang benar adalah bersikap jujur, menerima konsekuensi secara sportif, dan memperbaiki kedisiplinan.'
+  },
+  {
+    no: 11,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Aku Anak Disiplin • Aturan di Lingkungan Masyarakat • L3',
+    stimulus: `<div class="stimulus-box">
+      <strong>Ilustrasi:</strong><br>
+      Setiap hari, keluarga Laras membiasakan berdoa sebelum makan, melaksanakan ibadah sesuai keyakinan masing-masing, serta menjauhi perbuatan berdusta karena meyakini Allah Swt. / Tuhan Yang Maha Esa selalu mengawasi.
+    </div>`,
+    question: 'Perilaku yang ditunjukkan keluarga Laras merupakan contoh penerapan ....',
+    options: [
+      'norma agama',
+      'norma kesopanan adat istiadat setempat',
+      'peraturan lalu lintas jalan raya',
+      'kesepakatan permainan olahraga'
+    ],
+    answer: 0,
+    explanation: 'Norma agama bersumber dari wahyu Tuhan Yang Maha Esa / ajaran agama yang mengatur hubungan manusia dengan Tuhan dan sesama, dengan sanksi berupa dosa atau pahala di akhirat.'
+  },
+  {
+    no: 12,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Aku Anak Disiplin • Membuat dan Melaksanakan Aturan • L2',
+    stimulus: `<div class="stimulus-box">
+      <strong>Perhatikan pasangan permasalahan (Kolom A) dan tindakan/akibat (Kolom B):</strong>
+      <table class="stim-table">
+        <tr><th>Kolom A (Permasalahan)</th><th>Kolom B (Tindakan / Akibat)</th></tr>
+        <tr><td>1. Membuang sampah sembarangan di selokan</td><td>a. Lingkungan menjadi kotor, bau, dan rawan banjir</td></tr>
+        <tr><td>2. Meminjam buku perpustakaan</td><td>b. Mengembalikan tepat waktu dan menjaga agar tidak rusak</td></tr>
+        <tr><td>3. Piket kelas tidak dilaksanakan</td><td>c. Ruang kelas berdebu dan tidak nyaman untuk belajar</td></tr>
+      </table>
+    </div>`,
+    question: 'Pasangan yang paling tepat antara permasalahan pada Kolom A dan akibat atau tindakan pada Kolom B adalah ....',
+    options: [
+      '1–a, 2–b, dan 3–c',
+      '1–b, 2–c, dan 3–a',
+      '1–c, 2–a, dan 3–b',
+      '1–a, 2–c, dan 3–b'
+    ],
+    answer: 0,
+    explanation: 'Membuang sampah di selokan berdampak banjir/kotor (1–a), meminjam buku perpustakaan disertai tindakan mengembalikan tepat waktu (2–b), dan mengabaikan piket membuat kelas kotor/tidak nyaman (3–c).'
+  },
+  {
+    no: 13,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Aku Anak Disiplin • Aturan di Lingkungan Masyarakat • L3',
+    stimulus: `<div class="stimulus-box">
+      <strong>Perhatikan ilustrasi berikut:</strong><br>
+      (1) Mengambil barang milik orang lain tanpa izin (mencuri).<br>
+      (2) Berbicara dengan nada tinggi dan memotong pembicaraan orang yang lebih tua saat rapat warga.<br>
+      (3) Menyesali perbuatan bohong karena suara hati merasa tidak tenang.
+    </div>`,
+    question: 'Identifikasi jenis pelanggaran norma yang tepat untuk ilustrasi (1) dan (2) berturut-turut adalah ....',
+    options: [
+      'pelanggaran norma hukum dan norma kesopanan',
+      'pelanggaran norma kesopanan dan norma agama',
+      'pelanggaran norma kesusilaan dan norma hukum',
+      'pelanggaran norma kebiasaan dan norma kesusilaan'
+    ],
+    answer: 0,
+    explanation: 'Mengambil hak/barang milik orang lain tanpa izin melanggar norma hukum (dan agama), sedangkan berbicara kasar/memotong pembicaraan orang yang lebih tua melanggar norma kesopanan.'
+  },
+  {
+    no: 14,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Aku Anak Disiplin • Aturan di Lingkungan Masyarakat • L1',
+    stimulus: `<div class="stimulus-box">
+      <strong>Perhatikan pernyataan tentang aturan berikut:</strong><br>
+      (1) Aturan tertulis dituangkan dalam dokumen/tulisan resmi, seperti tata tertib sekolah.<br>
+      (2) Aturan tidak tertulis berkembang dari kebiasaan atau kesepakatan sosial, seperti mengantre atau salam.<br>
+      (3) Aturan tidak tertulis tidak memiliki nilai dan sanksi sosial apa pun di masyarakat.<br>
+      (4) Aturan tertulis dan tidak tertulis sama-sama bertujuan menciptakan ketertiban.
+    </div>`,
+    question: 'Kombinasi pernyataan yang benar mengenai aturan tertulis dan tidak tertulis ditunjukkan oleh nomor ....',
+    options: ['(1), (2), dan (4)', '(1), (2), dan (3)', '(2), (3), dan (4)', '(1), (3), dan (4)'],
+    answer: 0,
+    explanation: 'Pernyataan (1), (2), dan (4) benar. Pernyataan (3) salah karena aturan tidak tertulis tetap memiliki sanksi sosial (seperti teguran, cibiran, atau dikucilkan).'
+  },
+  {
+    no: 15,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Aku Anak Disiplin • Aturan di Lingkungan Masyarakat • L2',
+    stimulus: `<div class="stimulus-box">
+      <strong>Perhatikan pernyataan tentang hak dan kewajiban di masyarakat berikut:</strong><br>
+      (1) Setiap warga berhak menikmati lingkungan yang bersih dan aman.<br>
+      (2) Warga berkewajiban menjaga kebersihan lingkungan serta mengikuti kerja bakti sesuai kemampuan.<br>
+      (3) Warga boleh membunyikan musik keras sepanjang malam tanpa memedulikan tetangga.<br>
+      (4) Pelaksanaan hak harus diiringi dengan pelaksanaan kewajiban secara seimbang.
+    </div>`,
+    question: 'Pernyataan yang benar mengenai hak dan kewajiban dalam kehidupan bermasyarakat ditunjukkan oleh nomor ....',
+    options: ['(1), (2), dan (4)', '(1), (3), dan (4)', '(2) dan (3) saja', '(1) dan (3) saja'],
+    answer: 0,
+    explanation: 'Hak dan kewajiban harus berjalan seimbang: warga berhak atas lingkungan nyaman dan berkewajiban menjaga ketertiban serta kebersihan bersama.'
+  },
+  {
+    no: 16,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Aku Anak Disiplin • Aturan di Lingkungan Masyarakat • L2',
+    stimulus: `<div class="stimulus-box">
+      <strong>Perhatikan pernyataan mengenai tata cara menyampaikan pendapat:</strong><br>
+      (1) Mengangkat tangan terlebih dahulu dan menunggu giliran berbicara.<br>
+      (2) Menggunakan bahasa yang santun, jelas, dan tidak menyinggung perasaan.<br>
+      (3) Berteriak agar pendapat sendiri dianggap paling benar.<br>
+      (4) Menghargai tanggapan atau sanggahan orang lain dengan sikap terbuka.
+    </div>`,
+    question: 'Perilaku yang tepat dalam menyampaikan pendapat secara santun dan demokratis ditunjukkan oleh nomor ....',
+    options: ['(1), (2), dan (4)', '(1), (3), dan (4)', '(2) dan (3) saja', '(3) dan (4) saja'],
+    answer: 0,
+    explanation: 'Menyampaikan pendapat secara demokratis dilakukan dengan tertib (mengangkat tangan/bergiliran), santun, dan terbuka terhadap masukan orang lain.'
+  },
+  {
+    no: 17,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Aku Anak Disiplin • Aturan di Lingkungan Masyarakat • L1',
+    stimulus: '',
+    question: 'Manfaat membiasakan mematuhi aturan sejak kecil dalam membentuk karakter dan kepribadian yang baik adalah ....',
+    options: [
+      'membentuk pribadi yang disiplin, bertanggung jawab, tertib, dan dapat dipercaya',
+      'membuat seseorang menjadi takut berpendapat dan selalu ragu-ragu',
+      'menjadikan seseorang tidak memiliki kemandirian',
+      'membatasi seseorang untuk berbuat baik kepada sesama'
+    ],
+    answer: 0,
+    explanation: 'Pembiasaan menaati aturan sejak dini melatih kedisiplinan, tanggung jawab, pengendalian diri, dan karakter terpuji yang terbawa hingga dewasa.'
+  },
+  {
+    no: 18,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Aku Anak Disiplin • Aturan di Lingkungan Masyarakat • L2',
+    stimulus: `<div class="stimulus-box">
+      <strong>Perhatikan sumber-sumber norma berikut:</strong><br>
+      • Norma agama bersumber dari wahyu Tuhan / ajaran agama.<br>
+      • Norma kesusilaan bersumber dari hati nurani manusia.<br>
+      • Norma kesopanan bersumber dari pergaulan dan kebiasaan masyarakat.<br>
+      • Norma hukum bersumber dari peraturan resmi yang dibuat oleh negara/lembaga berwenang.
+    </div>`,
+    question: 'Pasangan sumber norma yang tepat untuk <strong>norma kesusilaan</strong> dan <strong>norma hukum</strong> secara berurutan adalah ....',
+    options: [
+      'hati nurani dan peraturan resmi negara yang bersifat memaksa',
+      'kebiasaan keluarga dan bisikan teman sebaya',
+      'kitab suci dan tradisi daerah setempat',
+      'kesepakatan bermain dan aturan olahraga'
+    ],
+    answer: 0,
+    explanation: 'Norma kesusilaan bersumber dari suara hati nurani manusia, sedangkan norma hukum bersumber dari aturan/perundang-undangan resmi yang dibuat negara dan bersifat memaksa.'
+  },
+  {
+    no: 19,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Aku Anak Disiplin • Aturan di Lingkungan Masyarakat • L3',
+    stimulus: `<div class="stimulus-box">
+      <strong>Ilustrasi:</strong><br>
+      Seorang pemeluk agama sengaja meninggalkan kewajiban ibadah yang diperintahkan agamanya padahal ia mampu melaksanakannya.
+    </div>`,
+    question: 'Sanksi norma agama yang diterima seseorang akibat tidak melaksanakan kewajiban agamanya adalah ....',
+    options: [
+      'mendapat dosa (dan teguran batin/keyakinan) sesuai ajaran agamanya',
+      'dikenakan denda tilang oleh polisi lalu lintas',
+      'dikeluarkan dari daftar penduduk kelurahan',
+      'mendapat hukuman kurungan penjara dari pengadilan'
+    ],
+    answer: 0,
+    explanation: 'Pelanggaran terhadap norma agama berkonsekuensi dosa menurut ajaran agama dan ketidaktenangan batin, berbeda dengan sanksi hukum negara berupa denda atau pidana.'
+  },
+  {
+    no: 20,
+    type: 'PG',
+    typeLabel: 'Pilihan Ganda',
+    topic: 'Aku Anak Disiplin • Aturan di Lingkungan Masyarakat • L1',
+    stimulus: '',
+    question: 'Tujuan utama penerapan norma dalam kehidupan bermasyarakat adalah ....',
+    options: [
+      'menciptakan ketertiban, keamanan, kerukunan, dan keadilan bersama',
+      'memberikan kebebasan tanpa batas bagi pihak yang kuat',
+      'menimbulkan pertentangan antarkelompok masyarakat',
+      'menghilangkan hak-hak dasar setiap warga'
+    ],
+    answer: 0,
+    explanation: 'Norma diterapkan agar kehidupan bersama berjalan teratur, aman, rukun, saling menghormati, dan terlindungi hak-haknya.'
+  },
+
+  // --- JAWABAN SINGKAT / ISIAN (21 - 35) ---
+  {
+    no: 21,
+    type: 'ISIAN',
+    typeLabel: 'Jawaban Singkat',
+    topic: 'Mengenal Lingkungan • Keberagaman Identitas Diri • L3',
+    stimulus: `<div class="stimulus-box">
+      <strong>Narasi:</strong><br>
+      Seorang warga yang telah memenuhi syarat usia datang ke kantor kecamatan untuk melakukan perekaman foto, sidik jari, dan tanda tangan agar memperoleh dokumen identitas resmi kependudukan.
+    </div>`,
+    question: 'Jenis dokumen identitas kependudukan yang sedang dibuat melalui perekaman data di kantor kecamatan tersebut adalah ....',
+    inputs: [{ label: 'Jenis identitas kependudukan:', answers: ['ktp', 'e-ktp', 'ktp-el', 'kartu tanda penduduk', 'ktp elektronik'] }],
+    explanation: 'Perekaman foto, sidik jari, iris mata, dan tanda tangan di kecamatan dilakukan untuk menerbitkan Kartu Tanda Penduduk (KTP / KTP-el).'
+  },
+  {
+    no: 22,
+    type: 'ISIAN',
+    typeLabel: 'Jawaban Singkat',
+    topic: 'Mengenal Lingkungan • Keberagaman Identitas Masyarakat • L1',
+    stimulus: `<div class="stimulus-box">
+      Suku bangsa ini berasal dari wilayah Pulau Sumatra, dikenal memiliki karakter tegas, terbuka, pekerja keras, serta memiliki sistem kekerabatan berdasarkan marga (seperti Nasution, Siregar, Harahap, Sinaga, Ginting, Sembiring).
+    </div>`,
+    question: 'Nama suku bangsa di Pulau Sumatra yang sesuai dengan ciri-ciri tersebut adalah suku ....',
+    inputs: [{ label: 'Nama suku bangsa:', answers: ['batak', 'suku batak'] }],
+    explanation: 'Suku Batak berasal dari Sumatra Utara dan memiliki sistem marga serta karakter yang tegas dan pekerja keras.'
+  },
+  {
+    no: 23,
+    type: 'ISIAN',
+    typeLabel: 'Jawaban Singkat',
+    topic: 'Mengenal Lingkungan • Keberagaman Identitas Daerah • L3',
+    stimulus: `<div class="stimulus-box">
+      <strong>Ilustrasi:</strong><br>
+      Penutur bahasa yang sama dapat memiliki perbedaan pengucapan, intonasi, atau kosakata tertentu antarwilayah/daerah, misalnya perbedaan logat atau kosakata pada daerah tertentu.
+    </div>`,
+    question: 'Variasi bahasa atau perbedaan penggunaan kosakata dan pengucapan yang khas pada suatu daerah tertentu disebut ....',
+    inputs: [{ label: 'Istilah variasi bahasa daerah:', answers: ['dialek', 'dialek regional', 'logat'] }],
+    explanation: 'Dialek (dialek regional) adalah variasi pemakaian bahasa yang berbeda-beda menurut wilayah/daerah tertentu.'
+  },
+  {
+    no: 24,
+    type: 'ISIAN',
+    typeLabel: 'Jawaban Singkat',
+    topic: 'Mengenal Lingkungan • Keberagaman Makanan Khas • L1',
+    stimulus: `<div class="stimulus-box">
+      Makanan khas daerah ini berasal dari Sumatra Barat, terbuat dari daging sapi yang dimasak lama dengan santan dan rempah-rempah kaya rasa hingga berwarna cokelat kehitaman dan awet disimpan.
+    </div>`,
+    question: 'Nama makanan khas daerah sesuai ciri-ciri tersebut adalah ....',
+    inputs: [{ label: 'Nama makanan khas:', answers: ['rendang'] }],
+    explanation: 'Rendang adalah masakan khas Minangkabau, Sumatra Barat, yang dimasak menggunakan santan dan bumbu rempah pilihan.'
+  },
+  {
+    no: 25,
+    type: 'ISIAN',
+    typeLabel: 'Jawaban Singkat',
+    topic: 'Mengenal Lingkungan • Perangkat Kecamatan, Desa, dan Kecamatan • L1',
+    stimulus: `<div class="stimulus-box">
+      Wilayah kabupaten terbagi atas beberapa wilayah administratif kecamatan untuk mempermudah pelayanan publik dan pemerintahan daerah.
+    </div>`,
+    question: 'Sebagai contoh wilayah di Jawa Tengah, Kabupaten Wonogiri memiliki jumlah kecamatan sebanyak .... kecamatan.',
+    inputs: [{ label: 'Jumlah kecamatan (angka):', answers: ['25', 'dua puluh lima'] }],
+    explanation: 'Kabupaten Wonogiri di Provinsi Jawa Tengah terdiri atas 25 kecamatan.'
+  },
+  {
+    no: 26,
+    type: 'ISIAN',
+    typeLabel: 'Jawaban Singkat',
+    topic: 'Aku Anak Disiplin • Aturan di Rumah • L1',
+    stimulus: `<div class="stimulus-box">
+      <strong>Ilustrasi:</strong><br>
+      Setiap pagi setelah bangun tidur, Nisa langsung merapikan tempat tidurnya sendiri dan menata tas sekolahnya sebelum berangkat ke sekolah tanpa perlu disuruh orang tua.
+    </div>`,
+    question: 'Sikap terpuji yang dilatih Nisa dari kebiasaan tersebut adalah sikap ....',
+    inputs: [{ label: 'Sikap yang dilatih:', answers: ['mandiri', 'disiplin', 'mandiri dan disiplin', 'tanggung jawab'] }],
+    explanation: 'Merapikan tempat tidur dan menyiapkan perlengkapan sendiri melatih sikap mandiri, disiplin, dan bertanggung jawab.'
+  },
+  {
+    no: 27,
+    type: 'ISIAN',
+    typeLabel: 'Jawaban Singkat',
+    topic: 'Aku Anak Disiplin • Aturan di Lingkungan Masyarakat • L2',
+    stimulus: `<div class="stimulus-box">
+      <strong>Ilustrasi:</strong><br>
+      Warga desa menyepakati jadwal ronda malam bergiliran serta larangan membakar sampah sembarangan yang dituangkan dalam papan pengumuman dan peraturan desa.
+    </div>`,
+    question: 'Berdasarkan kegiatan dan ketetapan tersebut, bentuk aturan yang berlaku di lingkungan masyarakat itu adalah aturan ....',
+    inputs: [{ label: 'Bentuk aturan:', answers: ['tertulis', 'aturan tertulis'] }],
+    explanation: 'Peraturan desa atau tata tertib yang dicatat dan diumumkan secara resmi merupakan bentuk aturan tertulis.'
+  },
+  {
+    no: 28,
+    type: 'ISIAN',
+    typeLabel: 'Jawaban Singkat',
+    topic: 'Aku Anak Disiplin • Aturan di Lingkungan Masyarakat • L2',
+    stimulus: `<div class="stimulus-box">
+      Norma ini bersumber dari tata krama, adat pergaulan, dan kebiasaan sopan santun yang hidup di tengah masyarakat, seperti memberi salam dan menghormati orang yang lebih tua.
+    </div>`,
+    question: 'Berdasarkan sumbernya, jenis norma yang dimaksud adalah norma ....',
+    inputs: [{ label: 'Jenis norma:', answers: ['kesopanan', 'norma kesopanan', 'sopan santun'] }],
+    explanation: 'Norma kesopanan bersumber dari pergaulan dan tata krama masyarakat sehari-hari.'
+  },
+  {
+    no: 29,
+    type: 'ISIAN',
+    typeLabel: 'Jawaban Singkat',
+    topic: 'Aku Anak Disiplin • Membuat dan Melaksanakan Aturan • L2',
+    stimulus: `<div class="stimulus-box">
+      Warga kelas bermusyawarah secara mufakat untuk menentukan jadwal piket harian dan kesepakatan bersama agar kelas selalu bersih.
+    </div>`,
+    question: 'Hasil keputusan bersama yang diperoleh dari kegiatan musyawarah disebut ....',
+    inputs: [{ label: 'Sebutan hasil musyawarah:', answers: ['mufakat', 'kesepakatan bersama', 'keputusan bersama', 'konsensus'] }],
+    explanation: 'Hasil dari musyawarah bersama disebut mufakat atau kesepakatan bersama yang wajib dihormati dan dilaksanakan.'
+  },
+  {
+    no: 30,
+    type: 'ISIAN',
+    typeLabel: 'Jawaban Singkat',
+    topic: 'Aku Anak Disiplin • Mengenal Hak dan Kewajiban di Lingkungan Sekitar • L2',
+    stimulus: `<div class="stimulus-box">
+      Setiap anak berhak mendapatkan kasih sayang, perlindungan, pendidikan, serta kesempatan bermain yang aman.
+    </div>`,
+    question: 'Segala sesuatu yang mutlak didapatkan atau diterima oleh seseorang sejak lahir disebut ....',
+    inputs: [{ label: 'Istilah yang dimaksud:', answers: ['hak'] }],
+    explanation: 'Hak adalah sesuatu yang semestinya diterima atau diperoleh oleh setiap orang.'
+  },
+  {
+    no: 31,
+    type: 'ISIAN',
+    typeLabel: 'Jawaban Singkat',
+    topic: 'Aku Anak Disiplin • Mengenal Hak dan Kewajiban di Lingkungan Sekitar • L2',
+    stimulus: `<div class="stimulus-box">
+      <strong>Ilustrasi:</strong><br>
+      Di lingkungan keluarga, seorang anak harus menghormati orang tua, membantu pekerjaan rumah sesuai kemampuan, dan belajar dengan rajin.
+    </div>`,
+    question: 'Perilaku yang harus dilakukan oleh seseorang sebagai bentuk tanggung jawab disebut ....',
+    inputs: [{ label: 'Istilah yang dimaksud:', answers: ['kewajiban'] }],
+    explanation: 'Kewajiban adalah sesuatu yang harus dilaksanakan dengan penuh tanggung jawab.'
+  },
+  {
+    no: 32,
+    type: 'ISIAN',
+    typeLabel: 'Jawaban Singkat',
+    topic: 'Aku Anak Disiplin • Aturan di Lingkungan Masyarakat • L2',
+    stimulus: `<div class="stimulus-box">
+      <strong>Ilustrasi:</strong><br>
+      Orang tua selalu menanamkan kejujuran kepada anak agar berkata benar dan tidak mengambil milik orang lain karena bertentangan dengan suara hati nurani.
+    </div>`,
+    question: 'Norma yang berkaitan erat dengan suara hati nurani dan kejujuran pribadi tersebut adalah norma ....',
+    inputs: [{ label: 'Jenis norma:', answers: ['kesusilaan', 'norma kesusilaan'] }],
+    explanation: 'Norma kesusilaan bersumber dari hati nurani manusia untuk membedakan perbuatan baik (jujur) dan buruk (bohong/curang).'
+  },
+  {
+    no: 33,
+    type: 'ISIAN',
+    typeLabel: 'Jawaban Singkat',
+    topic: 'Aku Anak Disiplin • Aturan di Lingkungan Sekitar • L2',
+    stimulus: `<div class="stimulus-box">
+      <strong>Ilustrasi:</strong><br>
+      Di sekolah terdapat ketentuan waktu masuk, seragam, penggunaan fasilitas sekolah, dan sikap saling menghargai yang wajib ditaati seluruh warga sekolah.
+    </div>`,
+    question: 'Istilah untuk peraturan yang dibuat dan berlaku di lingkungan sekolah adalah ....',
+    inputs: [{ label: 'Istilah peraturan di sekolah:', answers: ['tata tertib', 'tata tertib sekolah', 'peraturan sekolah'] }],
+    explanation: 'Peraturan yang berlaku di sekolah disebut tata tertib sekolah.'
+  },
+  {
+    no: 34,
+    type: 'ISIAN',
+    typeLabel: 'Jawaban Singkat',
+    topic: 'Aku Anak Disiplin • Membuat dan Melaksanakan Aturan • L2',
+    stimulus: `<div class="stimulus-box">
+      <strong>Ilustrasi:</strong><br>
+      Saat pemilihan ketua regu, ada yang memilih calon A dan ada yang memilih calon B. Setelah terpilih satu orang, seluruh anggota tetap bekerja sama tanpa saling mengejek.
+    </div>`,
+    question: 'Sikap positif yang ditunjukkan dalam perbedaan pilihan tersebut adalah sikap ....',
+    inputs: [{ label: 'Sikap yang ditunjukkan:', answers: ['toleransi', 'menghargai', 'lapang dada', 'demokratis', 'rukun'] }],
+    explanation: 'Menghargai perbedaan pilihan dan menerima hasil pemilihan bersama menunjukkan sikap toleransi, lapang dada, dan demokratis.'
+  },
+  {
+    no: 35,
+    type: 'ISIAN',
+    typeLabel: 'Jawaban Singkat',
+    topic: 'Aku Anak Disiplin • Membuat dan Melaksanakan Aturan • L2',
+    stimulus: `<div class="stimulus-box">
+      <strong>Ilustrasi:</strong><br>
+      Ketika seorang warga sakit, ia berobat ke puskesmas atau rumah sakit dan memperoleh pelayanan kesehatan yang layak.
+    </div>`,
+    question: 'Bagi warga negara, memperoleh pelayanan kesehatan yang layak merupakan salah satu ....',
+    inputs: [{ label: 'Kedudukan pelayanan bagi warga:', answers: ['hak', 'hak warga negara'] }],
+    explanation: 'Memperoleh pelayanan kesehatan yang layak merupakan hak setiap warga negara yang dijamin dan diupayakan pemenuhannya.'
+  },
+
+  // --- URAIAN (36 - 40) ---
+  {
+    no: 36,
+    type: 'URAIAN',
+    typeLabel: 'Uraian',
+    topic: 'Mengenal Lingkungan • Keberagaman Makanan Khas • L2',
+    stimulus: `<div class="stimulus-box">
+      <strong>Narasi:</strong><br>
+      Kondisi alam suatu daerah (seperti dataran rendah, pegunungan, pesisir, dan ketersediaan bahan pangan lokal seperti padi, jagung, singkong, ikan, atau rempah) sangat memengaruhi jenis kuliner khas daerah tersebut.
+    </div>`,
+    question: 'Sebutkan <strong>3 (tiga) contoh kuliner khas daerah</strong> di Indonesia beserta asal daerahnya!',
+    inputs: [
+      { label: 'Kuliner Khas 1:', keywordMatch: ['gudeg', 'rendang', 'pempek', 'rawon', 'papeda', 'soto', 'bakpia', 'pecel', 'sate', 'nasi'] },
+      { label: 'Kuliner Khas 2:', keywordMatch: ['gudeg', 'rendang', 'pempek', 'rawon', 'papeda', 'soto', 'bakpia', 'pecel', 'sate', 'nasi', 'tahu', 'lumpia'] },
+      { label: 'Kuliner Khas 3:', keywordMatch: ['gudeg', 'rendang', 'pempek', 'rawon', 'papeda', 'soto', 'bakpia', 'pecel', 'sate', 'nasi', 'tahu', 'lumpia', 'klepon', 'gethuk'] }
+    ],
+    explanation: 'Contoh kuliner khas daerah di Indonesia antara lain: 1) Gudeg (Yogyakarta), 2) Rendang (Sumatra Barat), 3) Pempek (Palembang / Sumatra Selatan), atau Rawon (Jawa Timur) dan Papeda (Papua/Maluku).'
+  },
+  {
+    no: 37,
+    type: 'URAIAN',
+    typeLabel: 'Uraian',
+    topic: 'Mengenal Lingkungan • Perangkat Kecamatan, Desa, dan Kecamatan • L2',
+    stimulus: `<div class="stimulus-box">
+      Pelayanan publik di tingkat kecamatan dan kependudukan membantu warga mengurus berbagai dokumen administrasi resmi.
+    </div>`,
+    question: 'Identifikasikan dan sebutkan <strong>3 (tiga) jenis dokumen administrasi kependudukan</strong> atau pelayanan publik yang berkaitan dengan administrasi warga!',
+    inputs: [
+      { label: 'Dokumen / Layanan 1:', keywordMatch: ['ktp', 'kartu tanda penduduk'] },
+      { label: 'Dokumen / Layanan 2:', keywordMatch: ['kk', 'kartu keluarga'] },
+      { label: 'Dokumen / Layanan 3:', keywordMatch: ['akta', 'kelahiran', 'kia', 'identitas anak', 'pindah', 'domisili', 'surat'] }
+    ],
+    explanation: 'Contoh dokumen administrasi kependudukan dan pelayanan warga antara lain: 1) Kartu Tanda Penduduk (KTP), 2) Kartu Keluarga (KK), dan 3) Akta Kelahiran / KIA / surat keterangan kependudukan.'
+  },
+  {
+    no: 38,
+    type: 'URAIAN',
+    typeLabel: 'Uraian',
+    topic: 'Aku Anak Disiplin • Aturan di Lingkungan Sekitar • L3',
+    stimulus: `<div class="stimulus-box">
+      Aturan berlaku di rumah, sekolah, maupun masyarakat agar kehidupan bersama berjalan tertib dan harmonis.
+    </div>`,
+    question: 'Sebutkan <strong>3 (tiga) fungsi aturan</strong> dalam kehidupan bermasyarakat!',
+    inputs: [
+      { label: 'Fungsi Aturan 1:', keywordMatch: ['tertib', 'ketertiban', 'teratur', 'atur'] },
+      { label: 'Fungsi Aturan 2:', keywordMatch: ['aman', 'keamanan', 'lindung', 'melindungi', 'damai', 'rukun'] },
+      { label: 'Fungsi Aturan 3:', keywordMatch: ['hak', 'kewajiban', 'adil', 'keadilan', 'disiplin', 'tanggung jawab'] }
+    ],
+    explanation: 'Tiga fungsi aturan di masyarakat antara lain: 1) Menciptakan ketertiban dan keteraturan hidup bersama, 2) Melindungi hak dan keselamatan warga/memberi rasa aman, serta 3) Menjadi pedoman bersikap adil, disiplin, dan bertanggung jawab.'
+  },
+  {
+    no: 39,
+    type: 'URAIAN',
+    typeLabel: 'Uraian',
+    topic: 'Aku Anak Disiplin • Membuat dan Melaksanakan Aturan • L3',
+    stimulus: `<div class="stimulus-box">
+      Setiap peraturan dibuat untuk kebaikan bersama. Apabila aturan diabaikan, tentu akan menimbulkan dampak dalam kehidupan sehari-hari.
+    </div>`,
+    question: 'Identifikasikan dan uraikan <strong>3 (tiga) dampak ketidakpatuhan terhadap peraturan</strong> dalam kehidupan sehari-hari!',
+    inputs: [
+      { label: 'Dampak Ketidakpatuhan 1:', keywordMatch: ['kacau', 'tidak tertib', 'ketertiban', 'terganggu', 'rusuh'] },
+      { label: 'Dampak Ketidakpatuhan 2:', keywordMatch: ['sanksi', 'hukuman', 'teguran', 'denda', 'konsekuensi'] },
+      { label: 'Dampak Ketidakpatuhan 3:', keywordMatch: ['rugi', 'merugikan', 'celaka', 'bahaya', 'konflik', 'bertengkar'] }
+    ],
+    explanation: 'Dampak ketidakpatuhan terhadap peraturan antara lain: 1) Menimbulkan kekacauan atau ketidaknyamanan/ketidakadilan bagi orang lain, 2) Mendapatkan sanksi atau teguran sesuai aturan yang berlaku, dan 3) Merugikan diri sendiri maupun lingkungan sekitar.'
+  },
+  {
+    no: 40,
+    type: 'URAIAN',
+    typeLabel: 'Uraian',
+    topic: 'Aku Anak Disiplin • Membuat dan Melaksanakan Aturan • L2',
+    stimulus: `<div class="stimulus-box">
+      Dalam kehidupan sehari-hari kita mengenal aturan tertulis dan aturan tidak tertulis yang saling melengkapi.
+    </div>`,
+    question: 'Jelaskan <strong>2 (dua) perbedaan/karakteristik utama</strong> antara aturan tertulis dan aturan tidak tertulis dalam kehidupan sehari-hari!',
+    inputs: [
+      { label: 'Karakteristik Aturan Tertulis:', keywordMatch: ['tulis', 'dokumen', 'resmi', 'papan', 'buku', 'jelas'] },
+      { label: 'Karakteristik Aturan Tidak Tertulis:', keywordMatch: ['tidak tertulis', 'lisan', 'kebiasaan', 'adat', 'kesepakatan', 'sosial', 'nurani'] }
+    ],
+    explanation: '1) Aturan tertulis dituangkan dalam bentuk tulisan/dokumen resmi (seperti tata tertib atau peraturan tertulis) sehingga rumusan pasalnya jelas dan baku. 2) Aturan tidak tertulis berupa kebiasaan, adat, atau kesepakatan sosial yang tidak tertulis namun tetap dipatuhi melalui kesadaran dan sanksi sosial.'
+  }
+];
+
+// ================= STATE APLIKASI =================
+let studentName = '';
+let studentClass = '';
+let currentIdx = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let isChecked = new Array(questions.length).fill(false);
+let isCorrectArr = new Array(questions.length).fill(false);
+let timeRemaining = 120 * 60; // 120 menit (02:00:00)
+let timerInterval = null;
+
+// ================= FUNGSI UTAMA =================
+function startQuiz() {
+  const nameInput = document.getElementById('input-nama').value.trim();
+  const classInput = document.getElementById('input-kelas').value.trim();
+
+  if (!nameInput) {
+    alert('Silakan isi Nama Lengkap terlebih dahulu!');
+    document.getElementById('input-nama').focus();
+    return;
+  }
+  if (!classInput) {
+    alert('Silakan isi Kelas terlebih dahulu!');
+    document.getElementById('input-kelas').focus();
+    return;
+  }
+
+  initAudio();
+  studentName = nameInput;
+  studentClass = classInput;
+
+  document.getElementById('disp-nama').textContent = studentName;
+  document.getElementById('disp-kelas').textContent = 'Kelas ' + studentClass;
+
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+
+  startTimer();
+  renderQuestion();
+}
+
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeRemaining--;
+    updateTimerDisplay();
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert('Waktu 120 menit telah habis! Jawaban akan dikumpulkan secara otomatis.');
+      finishQuiz();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const hrs = Math.floor(timeRemaining / 3600);
+  const mins = Math.floor((timeRemaining % 3600) / 60);
+  const secs = timeRemaining % 60;
+  const formatted =
+    String(hrs).padStart(2, '0') + ':' +
+    String(mins).padStart(2, '0') + ':' +
+    String(secs).padStart(2, '0');
+  const el = document.getElementById('timer-display');
+  el.textContent = formatted;
+  if (timeRemaining <= 300) {
+    el.classList.add('warning');
+  }
+}
+
+function renderQuestion() {
+  const q = questions[currentIdx];
+  const container = document.getElementById('question-container');
+  const checked = isChecked[currentIdx];
+
+  let html = `
+    <div class="q-meta">
+      <span class="q-num-badge">Soal No. ${q.no} / ${questions.length}</span>
+      <span class="q-type-badge">${q.typeLabel}</span>
+    </div>
+    <div class="q-topic-tag">🇮🇩 Materi: ${q.topic}</div>
+    ${q.stimulus ? q.stimulus : ''}
+    <div class="q-text">${q.question}</div>
+  `;
+
+  if (q.type === 'PG') {
+    const letters = ['A', 'B', 'C', 'D'];
+    html += `<div class="options-list">`;
+    q.options.forEach((opt, i) => {
+      let cls = 'option-btn';
+      if (checked) {
+        if (i === q.answer) cls += ' correct';
+        else if (userAnswers[currentIdx] === i) cls += ' wrong';
+      }
+      html += `
+        <button class="${cls}" ${checked ? 'disabled' : ''} onclick="selectPG(${i})">
+          <span class="opt-letter">${letters[i]}</span>
+          <span>${opt}</span>
+        </button>
+      `;
+    });
+    html += `</div>`;
+  }
+  else if (q.type === 'ISIAN' || q.type === 'URAIAN') {
+    const savedVals = userAnswers[currentIdx] || [];
+    html += `<div class="text-inputs-wrap">`;
+    q.inputs.forEach((inp, i) => {
+      const val = savedVals[i] ? savedVals[i].replace(/"/g, '&quot;') : '';
+      html += `
+        <div class="input-row">
+          <label>${inp.label}</label>
+          <input type="text" id="text-inp-${i}" class="answer-input" value="${val}"
+                 placeholder="Ketik jawabanmu di sini..."
+                 ${checked ? 'disabled' : ''} autocomplete="off">
+        </div>
+      `;
+    });
+    html += `</div>`;
+
+    if (!checked) {
+      html += `<button class="btn-check" onclick="submitTextInputs()">✔️ Periksa Jawaban</button>`;
+    }
+  }
+
+  // KOTAK UMPAN BALIK LANGSUNG
+  if (checked) {
+    const ok = isCorrectArr[currentIdx];
+    html += `
+      <div class="feedback-box ${ok ? 'correct' : 'wrong'}">
+        <div class="fb-title">
+          ${ok ? '🎉 JAWABAN BENAR!' : '❌ JAWABAN SALAH!'}
+        </div>
+        <div class="fb-exp">
+          <strong>Pembahasan:</strong> ${q.explanation}
+        </div>
+      </div>
+    `;
+  }
+
+  container.innerHTML = html;
+  updateNavButtons();
+  updateAnsweredCount();
+}
+
+// ================= LOGIKA PENILAIAN =================
+function selectPG(optIdx) {
+  if (isChecked[currentIdx]) return;
+  const q = questions[currentIdx];
+  userAnswers[currentIdx] = optIdx;
+  isChecked[currentIdx] = true;
+  const ok = (optIdx === q.answer);
+  isCorrectArr[currentIdx] = ok;
+  playSound(ok);
+  renderQuestion();
+}
+
+function normalizeStr(s) {
+  return s.toLowerCase().trim()
+    .replace(/[’'`]/g, '')
+    .replace(/–/g, '-')
+    .replace(/\s+/g, ' ');
+}
+
+function submitTextInputs() {
+  const q = questions[currentIdx];
+  const vals = [];
+  for (let i = 0; i < q.inputs.length; i++) {
+    const v = document.getElementById(`text-inp-${i}`).value.trim();
+    if (!v) {
+      alert('Silakan isi semua kotak jawaban sebelum memeriksa!');
+      document.getElementById(`text-inp-${i}`).focus();
+      return;
+    }
+    vals.push(v);
+  }
+
+  userAnswers[currentIdx] = vals;
+  isChecked[currentIdx] = true;
+
+  let ok = true;
+  for (let i = 0; i < q.inputs.length; i++) {
+    const inp = q.inputs[i];
+    const normUser = normalizeStr(vals[i]);
+
+    if (inp.keywordMatch) {
+      const matched = inp.keywordMatch.some(kw => normUser.includes(normalizeStr(kw)));
+      if (!matched) {
+        ok = false;
+        break;
+      }
+    } else {
+      const validList = inp.answers.map(a => normalizeStr(a));
+      const noSpaceUser = normUser.replace(/\s+/g, '');
+      const validNoSpace = validList.map(a => a.replace(/\s+/g, ''));
+      if (!validList.includes(normUser) && !validNoSpace.includes(noSpaceUser)) {
+        ok = false;
+        break;
+      }
+    }
+  }
+
+  isCorrectArr[currentIdx] = ok;
+  playSound(ok);
+  renderQuestion();
+}
+
+// ================= NAVIGASI & PETA SOAL =================
+function prevQuestion() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function nextQuestion() {
+  if (currentIdx < questions.length - 1) {
+    currentIdx++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    openConfirm();
+  }
+}
+
+function updateNavButtons() {
+  document.getElementById('btn-prev').disabled = (currentIdx === 0);
+  const nextBtn = document.getElementById('btn-next');
+  if (currentIdx === questions.length - 1) {
+    nextBtn.innerHTML = 'Selesai 🏁';
+  } else {
+    nextBtn.innerHTML = 'Berikutnya ➡️';
+  }
+}
+
+function updateAnsweredCount() {
+  const count = isChecked.filter(Boolean).length;
+  document.getElementById('answered-count').textContent = count;
+}
+
+function openMap() {
+  const grid = document.getElementById('map-grid');
+  grid.innerHTML = '';
+  questions.forEach((q, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'map-item';
+    if (idx === currentIdx) btn.classList.add('current');
+    if (isChecked[idx]) {
+      btn.classList.add(isCorrectArr[idx] ? 'answered-correct' : 'answered-wrong');
+    }
+    btn.textContent = q.no;
+    btn.onclick = () => {
+      currentIdx = idx;
+      closeMap();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    grid.appendChild(btn);
+  });
+  document.getElementById('map-modal').classList.add('open');
+}
+
+function closeMap() {
+  document.getElementById('map-modal').classList.remove('open');
+}
+
+// ================= KONFIRMASI & HALAMAN HASIL =================
+function openConfirm() {
+  const unanswered = isChecked.filter(v => !v).length;
+  const noteEl = document.getElementById('unanswered-note');
+  if (unanswered > 0) {
+    noteEl.textContent = `⚠️ Masih ada ${unanswered} soal yang belum diperiksa/dijawab.`;
+  } else {
+    noteEl.textContent = `✅ Semua 40 soal sudah dikerjakan!`;
+  }
+  document.getElementById('confirm-modal').classList.add('open');
+}
+
+function closeConfirm() {
+  document.getElementById('confirm-modal').classList.remove('open');
+}
+
+function finishQuiz() {
+  closeConfirm();
+  clearInterval(timerInterval);
+
+  const totalBenar = isCorrectArr.filter(Boolean).length;
+  const totalSalah = questions.length - totalBenar;
+  const nilaiAkhir = Math.round((totalBenar / questions.length) * 100);
+
+  document.getElementById('res-nama').textContent = studentName;
+  document.getElementById('res-kelas').textContent = studentClass;
+  document.getElementById('final-score').textContent = nilaiAkhir;
+  document.getElementById('res-benar').textContent = totalBenar;
+  document.getElementById('res-salah').textContent = totalSalah;
+
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('result-screen').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  buildFullReview();
+}
+
+function buildFullReview() {
+  const list = document.getElementById('full-review-container');
+  let html = '';
+  questions.forEach((q, idx) => {
+    const ok = isCorrectArr[idx];
+    const answered = isChecked[idx];
+    let userAnsText = '<em style="color:#94A3B8;">Belum dijawab</em>';
+
+    if (answered) {
+      if (q.type === 'PG') {
+        userAnsText = q.options[userAnswers[idx]];
+      } else {
+        userAnsText = userAnswers[idx].join(' | ');
+      }
+    }
+
+    html += `
+      <div class="review-item ${ok ? 'ok' : 'no'}">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="font-size:14px;">Soal No. ${q.no} (${q.typeLabel})</strong>
+          <span style="font-size:12px;font-weight:800;color:${ok ? 'var(--success)' : 'var(--danger)'};">
+            ${ok ? '✔️ BENAR' : '❌ SALAH'}
+          </span>
+        </div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:6px;">${q.question}</div>
+        <div style="font-size:13px;margin-bottom:4px;"><strong>Jawabanmu:</strong> ${userAnsText}</div>
+        <div style="font-size:13px;color:#334155;background:#F8FAFC;padding:8px 10px;border-radius:10px;">
+          <strong>Pembahasan:</strong> ${q.explanation}
+        </div>
+      </div>
+    `;
+  });
+  list.innerHTML = html;
+}
+
+function toggleReview() {
+  const el = document.getElementById('full-review-container');
+  el.classList.toggle('hidden');
+}
+</script>
+</body>
+</html>
